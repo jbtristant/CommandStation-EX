@@ -76,7 +76,13 @@ void EthernetInterface::setup()
   #endif   
 
     byte mac[6];
-    DCCTimer::getSimulatedMacAddress(mac);
+    //DCCTimer::getSimulatedMacAddress(mac);
+    mac[0] = 0x42;
+    mac[1] = 0x34;
+    mac[2] = 0x34;
+    mac[3] = 0x00;
+    mac[4] = 0x00;
+    mac[5] = 0x01;
   
   #ifdef IP_ADDRESS
     static IPAddress myIP(IP_ADDRESS);
